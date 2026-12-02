@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Comprobante</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      body { background: #fff !important; }
+      .no-print { display: none !important; }
+      #card { box-shadow: none !important; border: 1px solid #000 !important; }
+      @page { margin: 15mm; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-900">
+  <main class="max-w-md mx-auto px-4 py-6">
+
+    <div id="loading" class="py-24 text-center">
+      <div class="mx-auto h-10 w-10 border-4 border-slate-300 border-t-slate-900 rounded-full animate-spin"></div>
+      <p class="mt-4 text-slate-600">Consultando comprobante…</p>
+    </div>
+
+    <div id="notfound" class="hidden py-20 text-center">
+      <div class="mx-auto w-16 h-16 rounded-full bg-slate-900 text-white flex items-center justify-center text-3xl font-bold">!</div>
+      <h1 class="mt-5 text-xl font-bold">Comprobante no encontrado</h1>
+      <p class="mt-2 text-slate-600">El código es inválido o el comprobante ya no existe.</p>
+    </div>
+
+    <article id="card" class="hidden bg-white rounded-lg shadow-lg border border-slate-200 overflow-hidden">
+      <header class="bg-slate-900 text-white px-5 py-4">
+        <p class="text-xs uppercase tracking-widest text-slate-300">Comprobante</p>
+        <h1 id="f-tipo" class="text-xl font-bold"></h1>
+      </header>
+      <dl id="fields" class="divide-y divide-slate-200"></dl>
+    </article>
+
+    <div id="actions" class="hidden no-print mt-5 text-center">
+      <button onclick="window.print()" class="text-sm text-slate-600 underline hover:text-slate-900">Imprimir / Guardar PDF</button>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/viewer.js"></script>
+</body>
+</html>
